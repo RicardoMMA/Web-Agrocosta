@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroCosta — Alertas Climáticas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="container row center" style="justify-content:space-between">
+    <div class="brand"><div class="logo">AC</div><strong>AgroCosta</strong></div>
+    <nav aria-label="principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="precios.html">Precios de Hoy</a></li>
+        <li><a href="cultivos.html">Mis Cultivos</a></li>
+        <li><a aria-current="page" href="alertas.html">Alertas Climáticas</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container stack-lg">
+  <h1>Alertas Climáticas</h1>
+
+  <section class="banner info">
+    <strong>Alerta de Lluvias Intensas</strong> — Se esperan lluvias fuertes en Barranquilla y municipios cercanos durante las próximas 24 horas. Protege cultivos sensibles y revisa drenajes.
+  </section>
+  <section class="banner warn">
+    <strong>Vientos Fuertes</strong> — Hasta 45 km/h previstos en La Guajira. Asegura estructuras y protege cultivos altos.
+  </section>
+
+  <!-- Pronóstico semanal -->
+  <section class="card stack-md">
+    <h2>Pronóstico Semanal <span class="pill">Barranquilla, Atlántico</span></h2>
+    <div class="grid" style="grid-template-columns:repeat(7,minmax(120px,1fr));gap:10px">
+      <!-- tarjetas simples -->
+      <article class="card soft"><h3>Lun</h3><div class="kpi" style="font-size:2rem">32°</div><div class="muted">Soleado</div><div class="muted">Lluvia 10%</div></article>
+      <article class="card soft"><h3>Mar</h3><div class="kpi" style="font-size:2rem">31°</div><div class="muted">Parcial</div><div class="muted">30%</div></article>
+      <article class="card soft"><h3>Mié</h3><div class="kpi" style="font-size:2rem">30°</div><div class="muted">Lluvioso</div><div class="muted">60%</div></article>
+      <article class="card soft"><h3>Jue</h3><div class="kpi" style="font-size:2rem">29°</div><div class="muted">Lluvioso</div><div class="muted">70%</div></article>
+      <article class="card soft"><h3>Vie</h3><div class="kpi" style="font-size:2rem">31°</div><div class="muted">Parcial</div><div class="muted">40%</div></article>
+      <article class="card soft"><h3>Sáb</h3><div class="kpi" style="font-size:2rem">32°</div><div class="muted">Soleado</div><div class="muted">15%</div></article>
+      <article class="card soft"><h3>Dom</h3><div class="kpi" style="font-size:2rem">33°</div><div class="muted">Soleado</div><div class="muted">5%</div></article>
+    </div>
+  </section>
+
+  <!-- Ciudades -->
+  <section class="grid cards">
+    <article class="card"><h3>Barranquilla</h3><div class="list"><li>Temperatura <b>32°C</b></li><li>Humedad <b>75%</b></li><li>Prob. Lluvia <b>20%</b></li></div></article>
+    <article class="card"><h3>Cartagena</h3><div class="list"><li>Temperatura <b>31°C</b></li><li>Humedad <b>80%</b></li><li>Prob. Lluvia <b>35%</b></li></div></article>
+    <article class="card"><h3>Santa Marta</h3><div class="list"><li>Temperatura <b>30°C</b></li><li>Humedad <b>78%</b></li><li>Prob. Lluvia <b>25%</b></li></div></article>
+    <article class="card"><h3>Montería</h3><div class="list"><li>Temperatura <b>33°C</b></li><li>Humedad <b>70%</b></li><li>Prob. Lluvia <b>15%</b></li></div></article>
+    <article class="card"><h3>Valledupar</h3><div class="list"><li>Temperatura <b>34°C</b></li><li>Humedad <b>65%</b></li><li>Prob. Lluvia <b>10%</b></li></div></article>
+    <article class="card"><h3>Sincelejo</h3><div class="list"><li>Temperatura <b>32°C</b></li><li>Humedad <b>72%</b></li><li>Prob. Lluvia <b>20%</b></li></div></article>
+  </section>
+
+  <!-- Recomendaciones -->
+  <section class="card" style="border:1px solid #1f3a22;background:#0b1710">
+    <h3>Recomendaciones para esta Semana</h3>
+    <ul class="list">
+      <li>Protege cultivos sensibles al exceso de agua durante los días de lluvia (Mié–Jue)</li>
+      <li>Aprovecha días soleados (Lun, Sáb, Dom) para fertilización y pesticidas</li>
+      <li>Revisa drenajes antes del miércoles</li>
+      <li>Monitorea plagas que proliferan con humedad alta</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroCosta — Precios de Mercado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="container row center" style="justify-content:space-between">
+    <div class="brand"><div class="logo">AC</div><strong>AgroCosta</strong></div>
+    <nav aria-label="principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a aria-current="page" href="precios.html">Precios de Hoy</a></li>
+        <li><a href="cultivos.html">Mis Cultivos</a></li>
+        <li><a href="alertas.html">Alertas Climáticas</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container stack-lg">
+  <h1>Precios de Mercado</h1>
+
+  <!-- Filtros -->
+  <section class="card ghost stack-md">
+    <h2>Filtrar Precios</h2>
+    <p class="muted">Encuentra los precios de tu cultivo y ubicación</p>
+
+    <div class="row wrap-on-mobile">
+      <input id="f-buscar" class="input" placeholder="Ej: Maíz, Yuca…" style="flex:2">
+      <select id="f-categoria">
+        <option value="all">Todas las categorías</option>
+        <option value="Cereales">Cereales</option>
+        <option value="Tubérculos">Tubérculos</option>
+        <option value="Plátano y Banano">Plátano y Banano</option>
+        <option value="Algodón">Algodón</option>
+        <option value="Frutales">Frutales</option>
+      </select>
+      <select id="f-ubicacion">
+        <option value="all">Todas las ubicaciones</option>
+        <option>Barranquilla</option><option>Montería</option><option>Sincelejo</option>
+        <option>Cartagena</option><option>Santa Marta</option><option>Valledupar</option><option>Riohacha</option>
+      </select>
+      <button class="btn brand" onclick="filtrar()">Aplicar</button>
+    </div>
+  </section>
+
+  <!-- Cards de precios -->
+  <section id="grid-precios" class="grid cards"></section>
+
+  <div class="card soft" style="border:1px solid #1e2d1f;background:#0c1610">
+    <b>Nota:</b> Los precios mostrados son referenciales y pueden variar según el mercado local.
+    <span class="muted">Última actualización: Hoy, <span id="hora"></span></span>
+  </div>
+</main>
+
+<script>
+  // Datos demo
+  const DATA = [
+    { prod:'Maíz', cat:'Cereales', loc:'Barranquilla', unidad:'kg', precio:1200, delta: 5 },
+    { prod:'Arroz', cat:'Cereales', loc:'Montería',    unidad:'kg', precio:2100, delta: 0 },
+    { prod:'Yuca', cat:'Tubérculos',loc:'Sincelejo',   unidad:'kg', precio:800,  delta:-2 },
+    { prod:'Ñame', cat:'Tubérculos',loc:'Cartagena',   unidad:'kg', precio:1500, delta: 3 },
+    { prod:'Plátano', cat:'Plátano y Banano',loc:'Santa Marta',unidad:'racimo',precio:1500,delta:3 },
+    { prod:'Banano', cat:'Plátano y Banano',loc:'Barranquilla',unidad:'caja',precio:2000,delta:-1 },
+    { prod:'Algodón',cat:'Algodón',loc:'Valledupar',   unidad:'kg', precio:3500, delta: 7 },
+    { prod:'Mango',  cat:'Frutales', loc:'Riohacha',   unidad:'kg', precio:1800, delta: 2 },
+  ];
+
+  function cardPrecio(item){
+    const cls = item.delta>0?'up':item.delta<0?'down':'flat';
+    const unidadTxt = item.unidad==='racimo'?'Por racimo': item.unidad==='caja'?'Por caja':'Por kg';
+    return `
+      <article class="card">
+        <div class="row center" style="justify-content:space-between">
+          <h3>${item.prod}</h3>
+          <span class="pill">${item.cat}</span>
+        </div>
+        <div class="muted">📍 ${item.loc}</div>
+        <div style="margin-top:10px">
+          <div style="font-weight:800;font-size:2rem">$${item.precio.toLocaleString('es-CO')}</div>
+          <div class="muted">${unidadTxt}</div>
+          <div class="delta ${cls}" style="margin-top:6px">${cls==='up'?'↑':cls==='down'?'↓':'~'} ${Math.abs(item.delta)}% <span class="muted">vs. semana anterior</span></div>
+        </div>
+      </article>`;
+  }
+
+  function render(list){
+    document.getElementById('grid-precios').innerHTML = list.map(cardPrecio).join('');
+  }
+
+  function filtrar(){
+    const q = (document.getElementById('f-buscar').value||'').toLowerCase();
+    const cat = document.getElementById('f-categoria').value;
+    const loc = document.getElementById('f-ubicacion').value;
+    const out = DATA.filter(d =>
+      (cat==='all'||d.cat===cat) &&
+      (loc==='all'||d.loc===loc) &&
+      (d.prod.toLowerCase().includes(q))
+    );
+    render(out);
+  }
+
+  document.getElementById('hora').textContent=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  render(DATA);
+</script>
+</body>
+</html>

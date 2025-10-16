@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroCosta — Información de Cultivos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="container row center" style="justify-content:space-between">
+    <div class="brand"><div class="logo">AC</div><strong>AgroCosta</strong></div>
+    <nav aria-label="principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="precios.html">Precios de Hoy</a></li>
+        <li><a aria-current="page" href="cultivos.html">Mis Cultivos</a></li>
+        <li><a href="alertas.html">Alertas Climáticas</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container stack-lg">
+  <h1>Información de Cultivos</h1>
+
+  <!-- Tabs -->
+  <div class="tabbar" role="tablist" aria-label="Categorías">
+    <button role="tab" aria-selected="true" data-cat="all">Todos</button>
+    <button role="tab" data-cat="Cereales">Cereales</button>
+    <button role="tab" data-cat="Tubérculos">Tubérculos</button>
+    <button role="tab" data-cat="Plátano y Banano">Plátano</button>
+    <button role="tab" data-cat="Algodón">Algodón</button>
+    <button role="tab" data-cat="Frutales">Frutales</button>
+  </div>
+
+  <!-- Grid de tarjetas -->
+  <section id="grid-cultivos" class="grid cards"></section>
+
+  <!-- Destacado -->
+  <section id="destacado" class="card ghost stack-md" style="margin-top:12px">
+    <div class="row center" style="gap:10px"><span class="tag">🌱</span><h2 id="dest-tit">Cultivo Destacado: Maíz</h2></div>
+    <p class="muted" id="dest-desc">Información técnica completa para el cultivo de maíz</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <article class="card soft">
+        <h3>📅 Siembra</h3>
+        <div id="dest-siembra">Abril - Mayo · Septiembre - Octubre</div>
+      </article>
+      <article class="card soft">
+        <h3>💧 Riego</h3>
+        <div id="dest-riego">Moderado · 600–800mm/ciclo</div>
+      </article>
+      <article class="card soft">
+        <h3>🐛 Plagas Comunes</h3>
+        <div id="dest-plagas">Gusano cogollero · Barrenador del tallo</div>
+      </article>
+      <article class="card soft">
+        <h3>🌾 Cosecha</h3>
+        <div id="dest-cosecha">90–120 días · 3–5 ton/ha</div>
+      </article>
+    </div>
+    <div class="stack-md">
+      <h3>Preparación del Suelo</h3>
+      <p id="dest-suelo">Suelo bien drenado y pH 5.5–7.0. Realizar análisis de suelo antes de la siembra.</p>
+      <h3>Variedades Recomendadas</h3>
+      <ul class="list" id="dest-var">
+        <li>ICA V-305: Alta resistencia a sequía</li>
+        <li>Pioneer 30F35: Alto rendimiento</li>
+        <li>Dekalb 7088: Resistente a enfermedades</li>
+      </ul>
+      <a class="btn brand" href="precios.html">Ver Precios Actuales del Maíz</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  const CULTIVOS = [
+    { nombre:'Maíz',cat:'Cereales', desc:'Cultivo de cereal fundamental en la región Caribe', img:'https://images.unsplash.com/photo-1592991652431-2c0f1d233a7a?q=80&w=800&auto=format&fit=crop' },
+    { nombre:'Yuca',cat:'Tubérculos',desc:'Tubérculo ideal para clima tropical', img:'https://images.unsplash.com/photo-1584275144039-00598b3662b5?q=80&w=800&auto=format&fit=crop' },
+    { nombre:'Plátano',cat:'Plátano y Banano', desc:'Cultivo perenne de alta demanda', img:'https://images.unsplash.com/photo-1571348500628-41da86ee50d2?q=80&w=800&auto=format&fit=crop' },
+    { nombre:'Arroz',cat:'Cereales',desc:'Importancia económica en zonas inundables', img:'https://images.unsplash.com/photo-1586201375754-1421e0aa2f66?q=80&w=800&auto=format&fit=crop' },
+  ];
+
+  function cardCultivo(c){
+    return `
+      <article class="card link">
+        <img src="${c.img}" alt="${c.nombre}" style="width:100%;height:160px;object-fit:cover;border-radius:10px">
+        <div class="row center" style="justify-content:space-between;margin-top:10px">
+          <h3>${c.nombre}</h3><span class="pill">${c.cat}</span>
+        </div>
+        <p class="muted">${c.desc}</p>
+        <a class="btn flat" href="#destacado" onclick="destacar('${c.nombre}')">Ver Información Completa</a>
+      </article>`;
+  }
+  function render(cat='all'){
+    const list = CULTIVOS.filter(c => cat==='all'||c.cat===cat);
+    document.getElementById('grid-cultivos').innerHTML = list.map(cardCultivo).join('');
+  }
+  function destacar(nombre){
+    // Demo: si eligen Yuca, cambiamos el bloque
+    if(nombre==='Yuca'){
+      document.getElementById('dest-tit').textContent='Cultivo Destacado: Yuca';
+      document.getElementById('dest-desc').textContent='Ficha técnica para el cultivo de yuca';
+      document.getElementById('dest-siembra').textContent='Todo el año en trópico · Mejor inicio: lluvias';
+      document.getElementById('dest-riego').textContent='Bajo a moderado · Evitar encharcamientos';
+      document.getElementById('dest-plagas').textContent='Trips · Mosca blanca';
+      document.getElementById('dest-cosecha').textContent='8–12 meses · 10–25 ton/ha';
+      document.getElementById('dest-suelo').textContent='Franco-arenoso, pH 5.5–6.5. Aporque a los 30–40 días.';
+      document.getElementById('dest-var').innerHTML='<li>Var. Venezolana</li><li>MCOL 2215</li><li>Mejoradas locales</li>';
+    }else{
+      // volver a maíz
+      location.hash='#destacado';
+      document.getElementById('dest-tit').textContent='Cultivo Destacado: Maíz';
+      document.getElementById('dest-desc').textContent='Información técnica completa para el cultivo de maíz';
+      document.getElementById('dest-siembra').textContent='Abril - Mayo · Septiembre - Octubre';
+      document.getElementById('dest-riego').textContent='Moderado · 600–800mm/ciclo';
+      document.getElementById('dest-plagas').textContent='Gusano cogollero · Barrenador del tallo';
+      document.getElementById('dest-cosecha').textContent='90–120 días · 3–5 ton/ha';
+      document.getElementById('dest-suelo').textContent='Suelo bien drenado y pH 5.5–7.0.';
+      document.getElementById('dest-var').innerHTML='<li>ICA V-305</li><li>Pioneer 30F35</li><li>Dekalb 7088</li>';
+    }
+  }
+  // Tabs
+  document.querySelectorAll('.tabbar button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('.tabbar button').forEach(x=>x.setAttribute('aria-selected','false'));
+      b.setAttribute('aria-selected','true');
+      render(b.dataset.cat);
+    });
+  });
+  render();
+</script>
+</body>
+</html>

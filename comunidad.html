@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroCosta — Comunidad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="container row center" style="justify-content:space-between">
+    <div class="brand"><div class="logo">AC</div><strong>AgroCosta</strong></div>
+    <nav aria-label="principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="precios.html">Precios de Hoy</a></li>
+        <li><a href="cultivos.html">Mis Cultivos</a></li>
+        <li><a href="alertas.html">Alertas Climáticas</a></li>
+        <li><a aria-current="page" href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container stack-lg">
+  <h1>Comunidad</h1>
+
+  <section class="grid cards">
+    <article class="card">
+      <h2>Foro de Agricultores</h2>
+      <p class="lead">Comparte experiencias, haz preguntas y aprende de otros agricultores de la región</p>
+      <button class="btn brand">Ir al Foro</button>
+    </article>
+    <article class="card">
+      <h2>Capacitaciones</h2>
+      <p class="lead">Accede a cursos, talleres y material educativo sobre técnicas agrícolas</p>
+      <button class="btn brand">Ver Cursos</button>
+    </article>
+    <article class="card">
+      <h2>Asistencia Técnica</h2>
+      <p class="lead">Contacta con expertos agrónomos para resolver dudas específicas</p>
+      <button class="btn ghost">Contactar Experto</button>
+    </article>
+  </section>
+
+  <section class="card stack-md">
+    <h2>Discusiones Recientes</h2>
+    <div id="discusiones" class="stack-md"></div>
+    <div style="text-align:center"><button class="btn brand" onclick="cargarMas()">Ver Todas las Discusiones</button></div>
+  </section>
+
+  <section class="stack-md">
+    <h2>Historias de Éxito</h2>
+    <div class="grid cards">
+      <article class="card" style="border-left:4px solid var(--brand)">
+        <div class="row center" style="gap:10px"><div class="badge">PG</div><div><b>Pedro Gómez</b><div class="muted">Montería, Córdoba</div></div></div>
+        <p class="lead">Aumenté mi producción de maíz en 40% usando riego eficiente</p>
+        <span class="tag">Maíz</span>
+      </article>
+      <article class="card" style="border-left:4px solid var(--accent)">
+        <div class="row center" style="gap:10px"><div class="badge">LH</div><div><b>Luisa Hernández</b><div class="muted">Sincelejo, Sucre</div></div></div>
+        <p class="lead">Controlé plagas de forma orgánica y mejoré la calidad de la yuca</p>
+        <span class="tag">Yuca</span>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Demo discusiones
+  const THREADS = [
+    { titulo:'¿Cómo controlar el gusano cogollero en época de lluvias?', autor:'Carlos Mendoza', hace:'2 horas', resp:12, tag:'Control de Plagas' },
+    { titulo:'Mejores variedades de yuca para suelos arenosos', autor:'María Rodríguez', hace:'5 horas', resp:8, tag:'Cultivos' },
+    { titulo:'Recomendaciones para riego por goteo en plátano', autor:'José Pérez', hace:'1 día', resp:15, tag:'Riego' },
+    { titulo:'¿Dónde conseguir semillas certificadas de maíz?', autor:'Ana Martínez', hace:'1 día', resp:6, tag:'Insumos' },
+  ];
+  let shown = 3;
+  function item(t){
+    return `
+      <article class="card soft">
+        <div class="row center" style="justify-content:space-between">
+          <div>
+            <b>${t.titulo}</b>
+            <div class="muted">Por ${t.autor} · Hace ${t.hace} · ${t.resp} respuestas</div>
+          </div>
+          <span class="pill">${t.tag}</span>
+        </div>
+      </article>`;
+  }
+  function render(){ document.getElementById('discusiones').innerHTML = THREADS.slice(0,shown).map(item).join(''); }
+  function cargarMas(){ shown = Math.min(THREADS.length, shown+THREADS.length); render(); }
+  render();
+</script>
+</body>
+</html>

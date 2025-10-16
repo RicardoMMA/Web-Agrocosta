@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroCosta — Información agrícola Caribe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container row center" style="justify-content:space-between">
+      <div class="brand"><div class="logo">AC</div><strong>AgroCosta</strong></div>
+      <nav aria-label="principal">
+        <ul>
+          <li><a aria-current="page" href="index.html">Inicio</a></li>
+          <li><a href="precios.html">Precios de Hoy</a></li>
+          <li><a href="cultivos.html">Mis Cultivos</a></li>
+          <li><a href="alertas.html">Alertas Climáticas</a></li>
+          <li><a href="comunidad.html">Comunidad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack-lg">
+    <!-- Hero -->
+    <section class="card ghost stack-md">
+      <div class="stack-md">
+        <h1>Información agrícola para el Caribe colombiano</h1>
+        <p class="lead">Accede a precios de mercado, información de cultivos, alertas climáticas y conecta con otros agricultores de la región.</p>
+      </div>
+      <form class="row" onsubmit="return go(event)">
+        <input id="q" class="input" placeholder="Buscar: precios, cultivos, información…" style="flex:1;min-width:300px">
+        <button class="btn brand">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Acceso rápido -->
+    <section class="stack-md">
+      <h2>Acceso Rápido</h2>
+      <div class="grid cards">
+        <a class="card link" href="precios.html">
+          <div class="row center" style="justify-content:space-between"><strong>Precios de Hoy</strong><span class="pill">Mercados</span></div>
+          <p class="lead">Consulta los precios actualizados de tus cultivos en el mercado local</p>
+        </a>
+        <a class="card link" href="cultivos.html">
+          <div class="row center" style="justify-content:space-between"><strong>Mis Cultivos</strong><span class="pill">Fichas</span></div>
+          <p class="lead">Información técnica sobre siembra, cuidado y cosecha</p>
+        </a>
+        <a class="card link" href="alertas.html">
+          <div class="row center" style="justify-content:space-between"><strong>Alertas Climáticas</strong><span class="pill">Pronóstico</span></div>
+          <p class="lead">Pronóstico del tiempo y alertas importantes para tu zona</p>
+        </a>
+        <a class="card link" href="comunidad.html">
+          <div class="row center" style="justify-content:space-between"><strong>Comunidad</strong><span class="pill">Foro</span></div>
+          <p class="lead">Conecta con otros agricultores y comparte experiencias</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Panel (precios + clima) -->
+    <section class="grid" style="grid-template-columns:2fr 1fr;gap:16px">
+      <article class="card">
+        <div class="row center" style="justify-content:space-between">
+          <h2>Precios Actualizados</h2>
+          <span class="badge">Últimos precios del mercado local</span>
+        </div>
+        <div class="stack-md">
+          <div class="price-row">
+            <div><strong>Maíz</strong><div class="muted">Por kg</div></div>
+            <div style="text-align:right">
+              <strong>$1,200</strong><div class="delta up">↑ 5%</div>
+            </div>
+          </div><hr class="sep">
+          <div class="price-row">
+            <div><strong>Yuca</strong><div class="muted">Por kg</div></div>
+            <div style="text-align:right">
+              <strong>$800</strong><div class="delta down">↓ 2%</div>
+            </div>
+          </div><hr class="sep">
+          <div class="price-row">
+            <div><strong>Plátano</strong><div class="muted">Por racimo</div></div>
+            <div style="text-align:right">
+              <strong>$1,500</strong><div class="delta up">↑ 3%</div>
+            </div>
+          </div><hr class="sep">
+          <div class="price-row">
+            <div><strong>Arroz</strong><div class="muted">Por kg</div></div>
+            <div style="text-align:right">
+              <strong>$2,100</strong><div class="delta flat">0%</div>
+            </div>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:10px">
+            <a class="btn flat" href="precios.html">Ver Todos los Precios</a>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card ghost stack-md">
+        <div class="row center" style="justify-content:space-between">
+          <h2>Clima Hoy</h2>
+          <span class="pill" id="loc">Barranquilla, Atlántico</span>
+        </div>
+        <div class="kpi" id="temp">32°C</div>
+        <div class="muted" id="cond">Parcialmente nublado</div>
+        <div class="list">
+          <li>Humedad <b id="hum">75%</b></li>
+          <li>Viento <b id="vie">15 km/h</b></li>
+          <li>Lluvia <b id="ll">20%</b></li>
+        </div>
+        <div class="banner info"><b>Alerta:</b> <span id="alerta">Posibles lluvias en la tarde</span></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container cols">
+      <div>
+        <h3>AgroCosta</h3>
+        <p class="muted">Plataforma de información agrícola para el Caribe colombiano</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul class="list">
+          <li><a href="precios.html">Precios</a></li>
+          <li><a href="cultivos.html">Cultivos</a></li>
+          <li><a href="alertas.html">Alertas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul class="list">
+          <li><a href="comunidad.html">Ayuda</a></li>
+          <li><a href="comunidad.html">Capacitación</a></li>
+          <li><a href="comunidad.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="list">
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Términos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container muted" style="text-align:center;border-top:1px solid #1f2a33;padding-top:12px">© <span id="year"></span> AgroCosta. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    function go(ev){
+      ev.preventDefault();
+      const q=(document.getElementById('q').value||'').toLowerCase();
+      if(q.includes('precio')) location.href='precios.html';
+      else if(q.includes('clima')||q.includes('alerta')) location.href='alertas.html';
+      else if(q.includes('maiz')||q.includes('yuca')||q.includes('plátano')||q.includes('platan')) location.href='cultivos.html';
+      else location.href='comunidad.html';
+    }
+  </script>
+</body>
+</html>
